@@ -1,43 +1,36 @@
 # tree-sitter-gherkin
 
-Gherkin grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+[![CI](https://github.com/grammar-grove/tree-sitter-gherkin/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-gherkin/actions/workflows/ci.yml)
 
-## Reference
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for [Gherkin](https://cucumber.io/docs/gherkin/reference/) feature files, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-- [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/)
+## Origin
 
-## TODO
+Forked from [SamyAB/tree-sitter-gherkin](https://github.com/SamyAB/tree-sitter-gherkin) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-### Grammar
+## Use
 
-To make this tree-sitter grammar complete (for english) we need to add
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-- [x] Support for features with a single scenario with single line titles and given when then steps
-- [x] Support for multiline descriptions for features and scenarios
-- [x] Support for features using keyword `Example` instead of `Scenario`
-- [x] Support for scenarios with only two steps
-- [x] Support for scenarios with more than three steps
-- [x] Support for multiple scenarios within a single feature
-- [x] Support for `And` and `But` keywords for steps
-- [x] Support for `*` keyword for steps
-- [x] Support ordering enforcement for steps
-- [x] Support for both spaces and tabs as optional indentations indentations
-- [x] Support for `Rule`s
-- [x] Support for `Backgroud`s
-- [x] Support for '#' comments
-- [x] Support for '@' tags"
-- [x] Support for `"""` and backtics doc strings as step arguments
-- [x] Support for content types for docs strings
-- [x] Support for data tables as step arguments
-- [ ] Support for `Scenario Outline`s
-- [ ] Support for using the keyword `Scenario Template` instead of `Senario Outline`
+## Develop
 
-### Syntax highlight
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-To make this tree sitter usable for syntax highlighting, we need to add [syntax highlight queries](https://tree-sitter.github.io/tree-sitter/syntax-highlighting)
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-- [x] Add syntax highlight queries for keywords
-- [x] Add syntax highlight queries for docstrings
-- [x] Add syntax highlight queries for data tables
-- [x] Add syntax highlight queries for tags
-- [x] Add syntax highlight queries for comments
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.

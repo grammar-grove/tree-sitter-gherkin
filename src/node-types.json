@@ -115,6 +115,7 @@
   {
     "type": "feature",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -422,7 +423,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "feature_keyword",
